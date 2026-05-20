@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alief — Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary: #050510;
+            --bg-secondary: #0a0a1a;
+            --bg-card: rgba(15, 15, 40, 0.6);
+            --blue-100: #dbeafe;
+            --blue-200: #bfdbfe;
+            --blue-300: #93c5fd;
+            --blue-400: #60a5fa;
+            --blue-500: #3b82f6;
+            --blue-600: #2563eb;
+            --blue-700: #1d4ed8;
+            --blue-800: #1e40af;
+            --blue-900: #1e3a8a;
+            --text-primary: #f0f4ff;
+            --text-secondary: #94a3b8;
+            --glow: rgba(59, 130, 246, 0.15);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ===== CANVAS PARTICLES ===== */
+        #particles-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            z-index: 100;
+            backdrop-filter: blur(24px);
+            background: rgba(5, 5, 16, 0.7);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.08);
+        }
+
+        .nav-logo {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, var(--blue-400), var(--blue-600));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 2px;
+            background: var(--blue-500);
+            transition: width 0.3s;
+            border-radius: 1px;
+        }
+
+        .nav-links a:hover { color: var(--blue-400); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-hamburger {
+            display: none;
+            background: none; border: none;
+            color: var(--text-primary);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            padding: 80px 24px 60px;
+        }
+
+        .hero-content {
+            max-width: 1100px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .hero-text { flex: 1; }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--blue-400);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards 0.2s;
+        }
+
+        .hero-badge .pulse-dot {
+            width: 6px; height: 6px;
+            background: var(--blue-400);
+            border-radius: 50%;
+            animation: pulse-glow 2s infinite;
+        }
+
+        .hero-greeting {
+            font-size: 18px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards 0.4s;
+        }
+
+        .hero-name {
+            font-size: clamp(42px, 7vw, 72px);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -0.04em;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards 0.6s;
+        }
+
+        .hero-name .gradient-text {
+            background: linear-gradient(135deg, var(--blue-300), var(--blue-600), #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-desc {
+            font-size: 17px;
+            font-weight: 300;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            max-width: 500px;
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards 0.8s;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards 1s;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            box-shadow: 0 4px 24px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(37, 99, 235, 0.45);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: transparent;
+            color: var(--blue-400);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(59, 130, 246, 0.08);
+            border-color: rgba(59, 130, 246, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Photo */
+        .hero-photo-wrapper {
+            flex-shrink: 0;
+            opacity: 0;
+            animation: fadeLeft 1s ease forwards 0.8s;
+        }
+
+        .hero-photo-container {
+            width: 340px;
+            height: 400px;
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            border: 2px solid rgba(59, 130, 246, 0.15);
+            box-shadow: 0 0 60px rgba(59, 130, 246, 0.1), 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        .hero-photo-container::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 26px;
+            background: linear-gradient(135deg, var(--blue-500), transparent, var(--blue-400));
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        .hero-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--bg-secondary), #0f0f2e);
+            color: var(--text-secondary);
+            font-size: 14px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0c0c24, #111138);
+            color: var(--blue-400);
+            gap: 12px;
+        }
+
+        .photo-placeholder span { font-size: 13px; opacity: 0.6; }
+
+        .photo-placeholder .iconify { font-size: 48px; opacity: 0.3; }
+
+        /* ===== SECTION COMMON ===== */
+        .section {
+            position: relative;
+            z-index: 1;
+            padding: 100px 24px;
+        }
+
+        .section-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--blue-400);
+            margin-bottom: 12px;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 24px; height: 1px;
+            background: var(--blue-500);
+        }
+
+        .section-title {
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+
+        .section-desc {
+            font-size: 16px;
+            font-weight: 300;
+            color: var(--text-secondary);
+            max-width: 550px;
+            line-height: 1.7;
+            margin-bottom: 48px;
+        }
+
+        /* ===== CERTIFICATES ===== */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .cert-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid rgba(59, 130, 246, 0.08);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+            group: true;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(59, 130, 246, 0.25);
+            box-shadow: 0 20px 60px rgba(59, 130, 246, 0.12);
+        }
+
+        .cert-image {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, #0c0c24, #111138);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cert-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cert-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: var(--blue-400);
+            opacity: 0.35;
+        }
+
+        .cert-placeholder .iconify { font-size: 40px; }
+        .cert-placeholder span { font-size: 12px; }
+
+        .cert-info {
+            padding: 20px;
+        }
+
+        .cert-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--blue-400);
+            letter-spacing: 0.04em;
+            margin-bottom: 10px;
+        }
+
+        .cert-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            letter-spacing: -0.01em;
+        }
+
+        .cert-issuer {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        /* ===== CERTIFICATE SLIDER (mobile) ===== */
+        .cert-slider {
+            display: none;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 20px;
+            padding-bottom: 16px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .cert-slider::-webkit-scrollbar { height: 4px; }
+        .cert-slider::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); border-radius: 2px; }
+        .cert-slider::-webkit-scrollbar-thumb { background: var(--blue-700); border-radius: 2px; }
+
+        .cert-slider .cert-card {
+            min-width: 300px;
+            scroll-snap-align: start;
+            flex-shrink: 0;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .contact-info-card {
+            padding: 40px;
+            background: var(--bg-card);
+            border: 1px solid rgba(59, 130, 246, 0.08);
+            border-radius: 24px;
+            backdrop-filter: blur(12px);
+        }
+
+        .contact-info-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .contact-info-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .contact-detail-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(59, 130, 246, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blue-400);
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .contact-detail-text .label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 2px;
+        }
+
+        .contact-detail-text .value {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Contact Form */
+        .contact-form-card {
+            padding: 40px;
+            background: var(--bg-card);
+            border: 1px solid rgba(59, 130, 246, 0.08);
+            border-radius: 24px;
+            backdrop-filter: blur(12px);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(59, 130, 246, 0.12);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--blue-500);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            background: rgba(59, 130, 246, 0.03);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(148, 163, 184, 0.5);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 24px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(37, 99, 235, 0.45);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 16px 28px;
+            background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
+            color: #fff;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 9999;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s;
+            pointer-events: none;
+            box-shadow: 0 8px 32px rgba(37, 99, 235, 0.4);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid rgba(59, 130, 246, 0.06);
+            padding: 48px 24px;
+        }
+
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-brand {
+            font-size: 18px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--blue-400), var(--blue-600));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-copy {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-link {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: rgba(59, 130, 246, 0.06);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blue-400);
+            font-size: 22px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: rgba(59, 130, 246, 0.15);
+            border-color: rgba(59, 130, 246, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.15);
+            color: var(--blue-300);
+        }
+
+        /* ===== FLOATING ORBS ===== */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            pointer-events: none;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 400px; height: 400px;
+            background: rgba(37, 99, 235, 0.08);
+            top: -100px; right: -100px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 350px; height: 350px;
+            background: rgba(99, 102, 241, 0.06);
+            bottom: 20%; left: -80px;
+            animation-delay: -7s;
+        }
+
+        .orb-3 {
+            width: 300px; height: 300px;
+            background: rgba(59, 130, 246, 0.05);
+            top: 50%; right: 10%;
+            animation-delay: -14s;
+        }
+
+        /* ===== SCROLL REVEAL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeLeft {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5); }
+            50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(59, 130, 246, 0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -40px) scale(1.05); }
+            50% { transform: translate(-20px, 20px) scale(0.95); }
+            75% { transform: translate(40px, 30px) scale(1.02); }
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        .typing-text {
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid var(--blue-400);
+            animation: typing 2s steps(20) forwards, blink 0.8s step-end infinite;
+            width: 0;
+            animation-delay: 1.2s;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .cert-grid { grid-template-columns: repeat(2, 1fr); }
+            .contact-wrapper { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-hamburger { display: block; }
+
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 64px; left: 0; right: 0;
+                background: rgba(5, 5, 16, 0.95);
+                backdrop-filter: blur(24px);
+                padding: 24px;
+                gap: 20px;
+                border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+            }
+
+            .hero-content {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .hero-photo-container {
+                width: 220px;
+                height: 260px;
+            }
+
+            .hero-desc { margin-left: auto; margin-right: auto; }
+            .hero-buttons { justify-content: center; }
+
+            .cert-grid { display: none; }
+            .cert-slider { display: flex; }
+
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-photo-container { width: 180px; height: 220px; }
+            .contact-info-card, .contact-form-card { padding: 28px; }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--blue-800); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--blue-700); }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-logo">ALIEF.</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#certificates">Certificates</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+            <span class="iconify" data-icon="lucide:menu"></span>
+        </button>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <span class="pulse-dot"></span>
+                    Available for work
+                </div>
+                <p class="hero-greeting">Hello, I'm</p>
+                <h1 class="hero-name">
+                    <span class="gradient-text">Alief</span>
+                </h1>
+                <p class="hero-desc">
+                    A passionate individual with a drive for creativity and excellence. I bring ideas to life through dedication, innovation, and a commitment to quality that speaks for itself.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn-primary">
+                        <span class="iconify" data-icon="lucide:send" style="font-size:16px"></span>
+                        Get in Touch
+                    </a>
+                    <a href="#certificates" class="btn-secondary">
+                        <span class="iconify" data-icon="lucide:award" style="font-size:16px"></span>
+                        View Certificates
+                    </a>
+                </div>
+            </div>
+            <div class="hero-photo-wrapper">
+                <div class="hero-photo-container">
+                    <div class="hero-photo">
+                        <img src="ALIEF.jpeg" alt="Alief"> 
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates -->
+    <section class="section" id="certificates">
+        <div class="section-container">
+            <div class="reveal">
+                <div class="section-label">Achievements</div>
+                <h2 class="section-title">My <span style="color:var(--blue-400)">Certificates</span></h2>
+                <p class="section-desc">A collection of certifications and accomplishments that reflect my dedication to continuous learning and professional growth.</p>
+            </div>
+
+            <!-- Desktop Grid -->
+            <div class="cert-grid reveal">
+                <!-- Certificate 1 -->
+                <div class="cert-card">
+                    <div class="cert-image">
+                        <!-- GANTI src DI BAWAH DENGAN FOTO SERTIFIKAT 1 -->
+                        <img src="Yudho Yoshano Maulidinata Alief.png" alt="Certificate 1"> 
+                        <div class="cert-placeholder">
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <span class="cert-tag">Certification</span>
+                        <h3 class="cert-title">ROBOTICS COMPETITION</h3>
+                        <p class="cert-issuer">LINE FOLLOWER COMPETITION</p>
+                    </div>
+                </div>
+
+                <!-- Certificate 2 -->
+                <div class="cert-card">
+                    <div class="cert-image">
+                        <!-- GANTI src DI BAWAH DENGAN FOTO SERTIFIKAT 2 -->
+                        <img src="ITS KU CUY.png" alt="Certificate 2"> 
+                        <div class="cert-placeholder">
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <span class="cert-tag">Certification</span>
+                        <h3 class="cert-title">ROBOTICS COMPETITION</h3>
+                        <p class="cert-issuer">LINE FOLLOWER COMPETITION</p>
+                    </div>
+                </div>
+
+                <!-- Certificate 3 -->
+                <div class="cert-card">
+                    <div class="cert-image">
+                        <!-- GANTI src DI BAWAH DENGAN FOTO SERTIFIKAT 3 -->
+                        <img src="Yudho Yoshano Maulidinata Alief.png" alt="Certificate 3"> 
+                        <div class="cert-placeholder">
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <span class="cert-tag">Certification</span>
+                        <h3 class="cert-title">ROBOTICS COMPETITION</h3>
+                        <p class="cert-issuer">LINE FOLLOWER COMPETITION</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Slider -->
+            <div class="cert-slider reveal">
+                <div class="cert-card">
+                    <div class="cert-image">
+                        <div class="cert-placeholder">
+                            <span class="iconify" data-icon="lucide:file-badge"></span>
+                            <span>Certificate 1</span>
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <span class="cert-tag">Certification</span>
+                        <h3 class="cert-title">Certificate Title 1</h3>
+                        <p class="cert-issuer">Issued by Organization</p>
+                    </div>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-image">
+                        <div class="cert-placeholder">
+                            <span class="iconify" data-icon="lucide:file-badge"></span>
+                            <span>Certificate 2</span>
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <span class="cert-tag">Achievement</span>
+                        <h3 class="cert-title">Certificate Title 2</h3>
+                        <p class="cert-issuer">Issued by Organization</p>
+                    </div>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-image">
+                        <div class="cert-placeholder">
+                            <span class="iconify" data-icon="lucide:file-badge"></span>
+                            <span>Certificate 3</span>
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <span class="cert-tag">Award</span>
+                        <h3 class="cert-title">Certificate Title 3</h3>
+                        <p class="cert-issuer">Issued by Organization</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+        <div class="section-container">
+            <div class="reveal">
+                <div class="section-label">Get in Touch</div>
+                <h2 class="section-title">Let's <span style="color:var(--blue-400)">Connect</span></h2>
+                <p class="section-desc">Have a question or want to work together? Drop me a message and I'll get back to you as soon as possible.</p>
+            </div>
+
+            <div class="contact-wrapper reveal">
+                <!-- Info -->
+                <div class="contact-info-card">
+                    <h3>Contact Information</h3>
+                    <p>Feel free to reach out through any of the channels below or send me a direct message.</p>
+
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">
+                            <span class="iconify" data-icon="lucide:mail"></span>
+                        </div>
+                        <div class="contact-detail-text">
+                            <div class="label">Email</div>
+                            <div class="value">aliefxcdidc@gmail.com</div>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">
+                            <span class="iconify" data-icon="lucide:instagram"></span>
+                        </div>
+                        <div class="contact-detail-text">
+                            <div class="label">Instagram</div>
+                            <div class="value">@sppg · @hollywood</div>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">
+                            <span class="iconify" data-icon="ic:baseline-tiktok"></span>
+                        </div>
+                        <div class="contact-detail-text">
+                            <div class="label">TikTok</div>
+                            <div class="value">@ydhalief</div>
+                        </div>
+                    </div>
+
+                    <!-- Social links -->
+                    <div style="margin-top:28px; display:flex; gap:10px;">
+                        <a href="https://instagram.com/sppg" target="_blank" rel="noopener" class="social-link" title="Instagram @sppg">
+                            <span class="iconify" data-icon="lucide:instagram"></span>
+                        </a>
+                        <a href="https://instagram.com/hollywood" target="_blank" rel="noopener" class="social-link" title="Instagram @hollywood">
+                            <span class="iconify" data-icon="lucide:instagram"></span>
+                        </a>
+                        <a href="https://tiktok.com/@ydhalief" target="_blank" rel="noopener" class="social-link" title="TikTok @ydhalief">
+                            <span class="iconify" data-icon="ic:baseline-tiktok"></span>
+                        </a>
+                        <a href="mailto:aliefxcdidc@gmail.com" class="social-link" title="Email">
+                            <span class="iconify" data-icon="lucide:mail"></span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="contact-form-card">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" placeholder="Let's collaborate!">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" placeholder="Tell me about your project or idea..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            <span class="iconify" data-icon="lucide:send" style="font-size:18px"></span>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">ALIEF.</div>
+            <p class="footer-copy">© 2025 Alief. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://instagram.com/sppg" target="_blank" rel="noopener" class="social-link" title="@sppg">
+                    <span class="iconify" data-icon="lucide:instagram"></span>
+                </a>
+                <a href="https://instagram.com/hollywood" target="_blank" rel="noopener" class="social-link" title="@hollywood">
+                    <span class="iconify" data-icon="lucide:instagram"></span>
+                </a>
+                <a href="https://tiktok.com/@ydhalief" target="_blank" rel="noopener" class="social-link" title="@ydhalief">
+                    <span class="iconify" data-icon="ic:baseline-tiktok"></span>
+                </a>
+                <a href="mailto:aliefxcdidc@gmail.com" class="social-link" title="Email">
+                    <span class="iconify" data-icon="lucide:mail"></span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">✓ Message sent successfully!</div>
+
+    <script>
+        // ===== PARTICLE ANIMATION =====
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouseX = 0, mouseY = 0;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.4;
+                this.speedY = (Math.random() - 0.5) * 0.4;
+                this.opacity = Math.random() * 0.5 + 0.1;
+                this.baseOpacity = this.opacity;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                // Mouse interaction
+                const dx = mouseX - this.x;
+                const dy = mouseY - this.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 150) {
+                    this.opacity = Math.min(this.baseOpacity + 0.3, 0.8);
+                    this.x -= dx * 0.005;
+                    this.y -= dy * 0.005;
+                } else {
+                    this.opacity += (this.baseOpacity - this.opacity) * 0.02;
+                }
+
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+                    this.reset();
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(96, 165, 250, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        // Create particles
+        const particleCount = Math.min(80, Math.floor(window.innerWidth / 15));
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+
+        function connectParticles() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 120) {
+                        const opacity = (1 - dist / 120) * 0.15;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(59, 130, 246, ${opacity})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            connectParticles();
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // ===== SCROLL REVEAL =====
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => observer.observe(el));
+
+        // ===== HAMBURGER MENU =====
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+            const icon = hamburger.querySelector('.iconify');
+            if (navLinks.classList.contains('open')) {
+                icon.setAttribute('data-icon', 'lucide:x');
+            } else {
+                icon.setAttribute('data-icon', 'lucide:menu');
+            }
+        });
+
+        // Close menu when clicking a link
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                hamburger.querySelector('.iconify').setAttribute('data-icon', 'lucide:menu');
+            });
+        });
+
+        // ===== CONTACT FORM =====
+        const contactForm = document.getElementById('contactForm');
+        const toast = document.getElementById('toast');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value || 'Portfolio Contact';
+            const message = document.getElementById('message').value;
+
+            // Construct mailto link
+            const mailtoSubject = encodeURIComponent(subject);
+            const mailtoBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+            window.location.href = `mailto:aliefxcdidc@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+
+            // Show toast
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3500);
+
+            contactForm.reset();
+        });
+
+        // ===== NAVBAR SCROLL EFFECT =====
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.style.borderBottomColor = 'rgba(59, 130, 246, 0.12)';
+                navbar.style.background = 'rgba(5, 5, 16, 0.9)';
+            } else {
+                navbar.style.borderBottomColor = 'rgba(59, 130, 246, 0.08)';
+                navbar.style.background = 'rgba(5, 5, 16, 0.7)';
+            }
+        });
+
+        // ===== ACTIVE NAV LINK =====
+        const sections = document.querySelectorAll('section[id], .hero[id]');
+        const navItems = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.style.color = '';
+                if (item.getAttribute('href') === '#' + current) {
+                    item.style.color = 'var(--blue-400)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
